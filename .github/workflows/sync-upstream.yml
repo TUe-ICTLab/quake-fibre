@@ -1,0 +1,26 @@
+# Weekly sync of this TUe-ICTLab fork with RM-8vt13r/quake-fibre (upstream).
+# Runs Monday 06:00 UTC. Can also be triggered manually from the Actions tab.
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target repo
+        uses: actions/checkout@v4
+
+      - name: Sync fork from upstream
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4
+        with:
+          upstream_sync_repo: RM-8vt13r/quake-fibre
+          upstream_sync_branch: main
+          target_sync_branch: main
+          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
